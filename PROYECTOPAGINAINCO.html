@@ -1,0 +1,430 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Instituto Nacional de Comercio - Forjando Líderes Comerciales</title>
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;700&family=Open+Sans:wght@400;600&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Open Sans', sans-serif;
+            margin: 0;
+            padding: 0;
+            background-color: #f5f7fa;
+            color: #333;
+        }
+        header {
+            background: linear-gradient(135deg, #2E7D32 0%, #1B5E20 100%); /* Gradiente verde */
+            color: white;
+            padding: 30px 20px;
+            text-align: center;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+        }
+        header h1 {
+            font-family: 'Roboto', sans-serif;
+            font-size: 2.5em;
+            margin: 0;
+        }
+        header p {
+            font-size: 1.2em;
+            margin: 10px 0;
+        }
+        .logo-marquee {
+            margin: 20px auto;
+            width: 300px;
+            height: 300px;
+            border: 4px solid #F57C00; /* Borde naranja */
+            border-radius: 8px;
+            overflow: hidden;
+            background: white;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+            transition: transform 0.3s ease;
+            aspect-ratio: 1/1; /* Cuadrado */
+        }
+        .logo-marquee:hover {
+            transform: scale(1.1);
+        }
+        .logo-marquee img {
+            width: 100%;
+            height: 100%;
+            object-fit: contain;
+        }
+        nav {
+            background: #1B5E20; /* Verde oscuro */
+            padding: 15px;
+            text-align: center;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+        nav a {
+            color: #F57C00; /* Naranja */
+            margin: 5px 10px;
+            text-decoration: none;
+            font-family: 'Roboto', sans-serif;
+            font-weight: 600;
+            padding: 12px 20px;
+            border-radius: 8px;
+            transition: background-color 0.3s, color 0.3s;
+        }
+        nav a:hover {
+            background-color: #F57C00;
+            color: white;
+        }
+        nav a.active {
+            background-color: #F57C00;
+            color: white;
+        }
+        section {
+            padding: 50px 20px;
+            max-width: 1200px;
+            margin: 0 auto;
+            display: none;
+            opacity: 0;
+            transition: opacity 0.5s ease; /* Efecto fade-in */
+        }
+        section.active {
+            display: block;
+            opacity: 1;
+        }
+        h2 {
+            color: #2E7D32; /* Verde */
+            font-family: 'Roboto', sans-serif;
+            font-size: 2em;
+            text-align: center;
+            margin-bottom: 20px;
+        }
+        h3 {
+            color: #1B5E20;
+            font-family: 'Roboto', sans-serif;
+            font-size: 1.5em;
+            margin-bottom: 15px;
+        }
+        .carreras-grid, .prospecto-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 25px;
+            margin-top: 20px;
+        }
+        .carrera-card, .prospecto-card {
+            background: white;
+            padding: 25px;
+            border-radius: 10px;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+            text-align: center;
+            border-left: 6px solid #F57C00; /* Detalle naranja */
+            transition: transform 0.3s ease;
+        }
+        .carrera-card:hover, .prospecto-card:hover {
+            transform: translateY(-5px);
+        }
+        .oportunidades-list, .valores-list, .prospecto-list {
+            list-style: none;
+            padding: 0;
+        }
+        .oportunidades-list li, .valores-list li, .prospecto-list li {
+            background: #E8F5E9; /* Verde claro */
+            margin: 15px 0;
+            padding: 15px;
+            border-radius: 8px;
+            border: 1px solid #2E7D32;
+            transition: background-color 0.3s;
+        }
+        .oportunidades-list li:hover, .valores-list li:hover, .prospecto-list li:hover {
+            background: #d4edda;
+        }
+        .carousel {
+            position: relative;
+            max-width: 800px;
+            margin: 20px auto;
+            overflow: hidden;
+            border-radius: 10px;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+        }
+        .carousel-images {
+            display: flex;
+            width: 300%; /* Ajustado para 3 imágenes */
+            transition: transform 0.5s ease;
+        }
+        .carousel-images img {
+            width: 33.33%; /* Cada imagen ocupa 1/3 */
+            height: 400px;
+            object-fit: cover;
+        }
+        .carousel-button {
+            position: absolute;
+            top: 50%;
+            transform: translateY(-50%);
+            background: #F57C00;
+            color: white;
+            border: none;
+            padding: 10px;
+            cursor: pointer;
+            font-size: 18px;
+            border-radius: 5px;
+            transition: background-color 0.3s;
+        }
+        .carousel-button:hover {
+            background: #e56b00;
+        }
+        .carousel-button.prev {
+            left: 10px;
+        }
+        .carousel-button.next {
+            right: 10px;
+        }
+        footer {
+            background: linear-gradient(135deg, #2E7D32 0%, #1B5E20 100%); /* Gradiente verde */
+            color: white;
+            text-align: center;
+            padding: 20px;
+            width: 100%;
+            box-shadow: 0 -2px 4px rgba(0,0,0,0.1);
+        }
+        footer p {
+            margin: 0;
+            font-size: 1.1em;
+        }
+        .highlight-text {
+            background: #E8F5E9; /* Verde claro */
+            border: 2px solid #F57C00; /* Borde naranja */
+            border-radius: 8px;
+            padding: 15px;
+            margin-bottom: 20px;
+            text-align: center;
+            font-weight: 600;
+        }
+        @media (max-width: 768px) {
+            header h1 {
+                font-size: 1.8em;
+            }
+            header p {
+                font-size: 1em;
+            }
+            .logo-marquee {
+                width: 200px;
+                height: 200px;
+            }
+            nav {
+                flex-direction: column;
+                align-items: center;
+            }
+            nav a {
+                margin: 5px;
+                padding: 10px 15px;
+                font-size: 14px;
+            }
+            .carreras-grid, .prospecto-grid {
+                grid-template-columns: 1fr;
+            }
+            .carousel {
+                max-width: 100%;
+            }
+            .carousel-images img {
+                height: 250px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <h1>Instituto Nacional de Comercio (INC)</h1>
+        <p>Forjando líderes comerciales con más de 60 años de excelencia en El Salvador</p>
+        <div class="logo-marquee">
+            <img src="https://tse1.mm.bing.net/th/id/OIP.m1tfJLV5VjzuEC_HlkiYLgHaIK?rs=1&pid=ImgDetMain&o=7&rm=3" alt="Escudo INC">
+        </div>
+    </header>
+
+    <nav>
+        <a href="#" onclick="showTab('inicio')" class="active">Inicio</a>
+        <a href="#" onclick="showTab('carreras_tecnicas')">Carreras Técnicas</a>
+        <a href="#" onclick="showTab('carreras_generales')">Carreras Generales</a>
+        <a href="#" onclick="showTab('prospecto')">Prospecto de Estudios</a>
+        <a href="#" onclick="showTab('contactanos')">Contáctanos</a>
+        <a href="#" onclick="showTab('galerias')">Galerías</a>
+    </nav>
+
+    <section id="inicio" class="active">
+        <h2>¡Bienvenidos al INC: Donde Nace tu Futuro! 🌟</h2>
+        <div class="highlight-text">
+            <p>¡Únete a la tradición de excelencia! Desde 1975, el Instituto Nacional de Comercio (INC) en San Salvador transforma vidas en el Barrio San Jacinto, formando líderes comerciales con pasión, ética y visión.</p>
+        </div>
+        <p>Con más de 60 años de legado como sucesor de la Escuela Nacional de Comercio (1953), el INC es tu puerta a un futuro brillante. Aquí, combinamos educación innovadora con valores que inspiran cambio.</p>
+        <p><strong>Nuestra Misión:</strong> Forjar jóvenes líderes con habilidades técnicas y humanas para enfrentar desafíos globales en tecnología, finanzas y sociedad.</p>
+        <p><strong>Nuestra Visión:</strong> Ser el epicentro de la educación técnica y general en El Salvador, creando profesionales que impulsen la innovación y la sostenibilidad.</p>
+        <p><strong>Nuestros Valores:</strong></p>
+        <ul class="valores-list">
+            <li><strong>Ética:</strong> Vivimos con honestidad y transparencia en cada paso. 🛡️</li>
+            <li><strong>Innovación:</strong> Abrazamos la tecnología y métodos modernos para tu éxito. 💡</li>
+            <li><strong>Inclusión:</strong> Abrimos puertas a todos, sin importar tu origen. 🌍</li>
+            <li><strong>Liderazgo:</strong> Formamos visionarios que transforman el mundo. 🚀</li>
+            <li><strong>Sostenibilidad:</strong> Educamos para un futuro responsable con el planeta. 🌱</li>
+        </ul>
+    </section>
+
+    <section id="carreras_tecnicas">
+        <h2>Carreras Técnicas: ¡Construye tu Carrera con Habilidades del Futuro! 💼</h2>
+        <div class="highlight-text">
+            <p>¡Prepárate para el mundo laboral! Nuestros Bachilleratos Técnicos Vocacionales (3 años) te equipan con habilidades prácticas y teóricas para destacar en industrias de alta demanda.</p>
+        </div>
+        <div class="carreras-grid">
+            <div class="carrera-card">
+                <h3>Desarrollo de Software</h3>
+                <p>Duración: 3 años. ¡Conviértete en creador del futuro digital! Aprende a programar, diseñar apps web/móviles y gestionar bases de datos. Ideal para carreras en tecnología o ingeniería informática.</p>
+            </div>
+            <div class="carrera-card">
+                <h3>Turismo</h3>
+                <p>Duración: 3 años. ¡Explora el mundo del turismo! Domina la gestión de viajes, hospitalidad y promoción cultural. Perfecto para agencias, hoteles o tu propio emprendimiento turístico.</p>
+            </div>
+            <div class="carrera-card">
+                <h3>Administración Contable</h3>
+                <p>Duración: 3 años. ¡Domina las finanzas! Aprende contabilidad, tributación y gestión financiera. Ideal para bancos, empresas o estudios en Contaduría Pública.</p>
+            </div>
+        </div>
+    </section>
+
+    <section id="carreras_generales">
+        <h2>Carreras Generales: ¡Tu Pasaporte a un Futuro Versátil! 🎓</h2>
+        <div class="highlight-text">
+            <p>¡Desarrolla tu potencial al máximo! Nuestro Bachillerato General y diplomados te preparan para la universidad o el mercado laboral con una formación integral y especializada.</p>
+        </div>
+        <div class="carreras-grid">
+            <div class="carrera-card">
+                <h3>Bachillerato General</h3>
+                <p>Duración: 2 años. ¡Construye una base sólida! Aprende ciencias, matemáticas, humanidades y ciencias sociales para brillar en la universidad o en empleos versátiles.</p>
+            </div>
+            <div class="carrera-card">
+                <h3>Bachillerato General con Diplomado en Call Center</h3>
+                <p>Duración: 2 años + diplomado. ¡Conecta con el mundo! Desarrolla habilidades de atención al cliente, gestión de llamadas y marketing para destacar en centros de contacto.</p>
+            </div>
+            <div class="carrera-card">
+                <h3>Bachillerato General con Diplomado en Gastronomía</h3>
+                <p>Duración: 2 años + diplomado. ¡Crea sabores inolvidables! Aprende técnicas culinarias, nutrición y cultura gastronómica para triunfar en restaurantes o turismo.</p>
+            </div>
+            <div class="carrera-card">
+                <h3>Bachillerato General con Diplomado en Mantenimiento de Computadoras</h3>
+                <p>Duración: 2 años + diplomado. ¡Domina la tecnología! Aprende a diagnosticar, reparar y configurar computadoras para brillar en soporte técnico.</p>
+            </div>
+        </div>
+    </section>
+
+    <section id="prospecto">
+        <h2>Prospecto de Estudios: ¡Descubre tu Camino al Éxito! 🚀</h2>
+        <div class="highlight-text">
+            <p>¡En el INC, tu futuro comienza hoy! Nuestros programas combinan teoría y práctica para convertirte en un líder listo para conquistar el mundo.</p>
+        </div>
+        <div class="prospecto-grid">
+            <div class="prospecto-card">
+                <h3>Bachilleratos Técnicos Vocacionales</h3>
+                <p><strong>Duración:</strong> 3 años</p>
+                <p><strong>Asignaturas principales:</strong></p>
+                <ul class="prospecto-list">
+                    <li><strong>Desarrollo de Software:</strong> Programación, diseño web, bases de datos. 💻</li>
+                    <li><strong>Turismo:</strong> Gestión turística, hospitalidad, marketing cultural. 🌴</li>
+                    <li><strong>Administración Contable:</strong> Contabilidad, registros financieros, tributación. 📊</li>
+                </ul>
+                <p><strong>Metodología:</strong> Clases prácticas, talleres, simulaciones empresariales y pasantías en empresas tecnológicas, turísticas o financieras.</p>
+            </div>
+            <div class="prospecto-card">
+                <h3>Bachillerato General</h3>
+                <p><strong>Duración:</strong> 2 años</p>
+                <p><strong>Asignaturas principales:</strong></p>
+                <ul class="prospecto-list">
+                    <li><strong>Matemáticas:</strong> Álgebra, geometría, estadística. 📐</li>
+                    <li><strong>Ciencias:</strong> Biología, física, química. 🔬</li>
+                    <li><strong>Humanidades:</strong> Literatura, historia, filosofía. 📚</li>
+                    <li><strong>Ciencias Sociales:</strong> Sociología, economía, educación cívica. 🌐</li>
+                </ul>
+                <p><strong>Metodología:</strong> Proyectos interdisciplinarios y preparación universitaria para un futuro sin límites.</p>
+            </div>
+            <div class="prospecto-card">
+                <h3>Bachillerato General con Diplomado</h3>
+                <p><strong>Duración:</strong> 2 años + diplomado (6-12 meses)</p>
+                <p><strong>Diplomados ofrecidos:</strong></p>
+                <ul class="prospecto-list">
+                    <li><strong>Call Center:</strong> Comunicación efectiva, CRM, servicio al cliente. 📞</li>
+                    <li><strong>Gastronomía:</strong> Técnicas culinarias, nutrición, seguridad alimentaria. 🍴</li>
+                    <li><strong>Mantenimiento de Computadoras:</strong> Diagnóstico, mantenimiento, hardware. 🖥️</li>
+                </ul>
+                <p><strong>Metodología:</strong> Formación general con talleres prácticos y proyectos especializados.</p>
+            </div>
+            <div class="prospecto-card">
+                <h3>Modalidades, Requisitos y Beneficios</h3>
+                <ul class="prospecto-list">
+                    <li><strong>Modalidades:</strong> Matutino (7:00 AM - 12:00 PM) y Vespertino (1:00 PM - 6:00 PM), presencial con laboratorios y cocinas modernas. 🕒</li>
+                    <li><strong>Requisitos:</strong> Certificado de 9° grado, documentos de identidad, entrevista personal. 📝</li>
+                    <li><strong>Becas:</strong> Apoyo financiero para estudiantes de bajos recursos, con convenios empresariales. 💸</li>
+                    <li><strong>Certificaciones:</strong> Títulos y diplomados reconocidos por el Ministerio de Educación. 🎖️</li>
+                    <li><strong>Pasantías:</strong> Conexiones con empresas para experiencia laboral real. 💼</li>
+                </ul>
+            </div>
+        </div>
+        <p><strong>¡Da el primer paso hacia tu futuro! 🚀</strong> Inscríbete hoy y descubre cómo el INC te llevará al éxito.</p>
+    </section>
+
+    <section id="contactanos">
+        <h2>Contáctanos: ¡Tu Futuro Comienza Aquí! 📞</h2>
+        <div class="highlight-text">
+            <p>¡Estamos listos para guiarte! En el INC, creemos en tu potencial y queremos ayudarte a construir el futuro que sueñas. ¡Conéctate con nosotros hoy!</p>
+        </div>
+        <p>¿Tienes preguntas? ¿Quieres saber más sobre nuestras carreras? ¡Nuestro equipo está aquí para acompañarte en cada paso!</p>
+        <p><strong>Teléfono:</strong> (503) 270-2852 📱</p>
+        <p><strong>Email:</strong> <a href="mailto:info@inc.edu.sv">info@inc.edu.sv</a> ✉️</p>
+        <p><strong>Dirección:</strong> Barrio San Jacinto, Final Calle Campos y Avenida Barberena, San Salvador, El Salvador 📍</p>
+        <p><strong>Horario:</strong> Lunes a viernes, 8:00 AM - 4:00 PM 🕒</p>
+        <p><strong>Síguenos en redes:</strong> <a href="https://facebook.com/INCElSalvador">Facebook</a> | <a href="https://instagram.com/INC_ElSalvador">Instagram</a> 🌐</p>
+        <p><strong>¡Visítanos o escríbenos!</strong> También puedes completar nuestro <a href="https://inc.edu.sv/formulario">formulario de contacto</a> para más información.</p>
+    </section>
+
+    <section id="galerias">
+        <h2>Galerías: ¡Vive la Experiencia INCO! 📸</h2>
+        <div class="highlight-text">
+            <p>¡Sumérgete en la vida del INC! Descubre momentos inolvidables de nuestros estudiantes, eventos y actividades que reflejan nuestra pasión por la educación.</p>
+        </div>
+        <p>Explora nuestra galería y déjate inspirar por la energía del INC. ¡Comparte tus propios momentos con nosotros en redes sociales! #INCExcelencia</p>
+        <div class="carousel">
+            <div class="carousel-images">
+                <!-- Placeholder para imágenes. Reemplaza con URLs reales -->
+                <img src="imagenes/20241213_152621(1).jpg" alt="graduaccion 2024">
+                <img src="imagenes/20241213_152710.jpg" alt="graduaccion 2024">
+                <img src="imagenes/20241213_152828.jpg" alt="graduaccion">
+                <img src="imagenes/20250120_081551.jpg" alt="primer dia de clases">
+                <img src="imagenes/20250120_081440.jpg" alt="primer dia de clases">
+                <img src="imagenes/IMG20240726110214.jpg" alt="gastrofest">
+                <img src="imagenes/IMG20240726110727.jpg" alt="gastrofest">
+            </div>
+            <button class="carousel-button prev" onclick="moveCarousel(-1)">&#10094;</button>
+            <button class="carousel-button next" onclick="moveCarousel(1)">&#10095;</button>
+        </div>
+    </section>
+
+    <footer>
+        <p>&copy; 2024 Instituto Nacional de Comercio | Tel: (503) 270-2852 | Email: info@inc.edu.sv | San Salvador, El Salvador | Última actualización: 23 de Septiembre 2024</p>
+    </footer>
+
+    <script>
+        function showTab(tabId) {
+            document.querySelectorAll('section').forEach(section => {
+                section.classList.remove('active');
+            });
+            document.querySelectorAll('nav a').forEach(link => {
+                link.classList.remove('active');
+            });
+            document.getElementById(tabId).classList.add('active');
+            document.querySelector(`nav a[onclick="showTab('${tabId}')"]`).classList.add('active');
+        }
+
+        let currentSlide = 0;
+        function moveCarousel(direction) {
+            const carousel = document.querySelector('.carousel-images');
+            const totalSlides = carousel.querySelectorAll('img').length;
+            currentSlide = (currentSlide + direction + totalSlides) % totalSlides;
+            carousel.style.transform = `translateX(-${currentSlide * 33.33}%)`;
+        }
+
+        // Muestra la pestaña "Inicio" por defecto
+        showTab('inicio');
+    </script>
+</body>
+</html>
